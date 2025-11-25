@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Anime {
+  id        Int      @id @default(autoincrement())
+  title     String
+  year      Int?
+  genre     String?
+  rating    Float?   @default(0)
+  synopsis  String?
+  coverUrl  String?
+  createdAt DateTime @default(now())
+}
